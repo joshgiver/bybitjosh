@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bybit Navigation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .navbar {
+            background-color: #000000;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            color: #ffffff;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #f7a600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #f7a600;
+        }
+
+        .nav-item::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .nav-item.no-arrow::after {
+            content: '';
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 8px;
+            padding: 8px 0;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            /* width: 60%; */
+            /* margin: 4px; */
+            /* border-radius: 10px; */
+            /* background-color: rgb(51, 51, 51); */
+            /* box-shadow: 30px 30px 30px rgba(255, 255, 255, 0.1); */
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #2a2a2a;
+            color: #f7a600;
+        }
+        .dropdown-item a{
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .btn-login:hover {
+            border-color: #f7a600;
+        }
+
+        .btn-signup {
+            background-color: #f7a600;
+            color: #000000;
+        }
+
+        .btn-signup:hover {
+            background-color: #ffb833;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            color: #f7a600;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                BYB<span>IT</span> EU
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item dropdown">
+                    Buy Crypto
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Express Buy</div>
+                        <div class="dropdown-item">P2P Trading</div>
+                        <div class="dropdown-item">Third-Party Payment</div>
+                        <div class="dropdown-item">Fiat Deposit</div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown"> Markets</li>
+                <li class="nav-item dropdown">
+                    Trade
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Spot</div>
+                        <div class="dropdown-item">Derivatives</div>
+                        <div class="dropdown-item">Options</div>
+                        <div class="dropdown-item">Perpetuals</div>
+                    </div>
+                </li>
+                <li class="nav-item">Tools</li>
+                <li class="nav-item">Finance</li>
+                <li class="nav-item no-arrow">Card</li>
+                <li class="nav-item">Learn</li>
+                <li class="nav-item no-arrow">Rewards Hub</li>
+                <li class="nav-item dropdown">
+                    More
+                    <div class="dropdown-content">
+                        <div class="dropdown-item"><a href="./Bybit Press Room.html">Bybit Press Room</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Referral Program.html">Bybit Referral Program</a>
+                        </div>
+                        <div class="dropdown-item"><a href="./Bybit EU - Announcements.html">Bybit EU -
+                                Announcements</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Card -.html">Bybit Card</a></div>
+                    </div>
+                </li>
+            </ul>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search Coins">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-login">Log In</button>
+            <button class="btn btn-signup">Sign Up</button>
+            <button class="icon-btn">📤</button>
+            <button class="icon-btn">🌐</button>
+        </div>
+    </nav>
+</body>
+
+</html>

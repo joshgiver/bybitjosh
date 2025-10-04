@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bybit Card - Spend Smart. Earn 20% Cashback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+                .navbar {
+            background-color: #000000;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            color: #ffffff;
+            position: ;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #f7a600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #f7a600;
+        }
+
+        .nav-item::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .nav-item.no-arrow::after {
+            content: '';
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 8px;
+            padding: 8px 0;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            /* width: 60%; */
+            /* margin: 4px; */
+            /* border-radius: 10px; */
+            /* background-color: rgb(51, 51, 51); */
+            /* box-shadow: 30px 30px 30px rgba(255, 255, 255, 0.1); */
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #2a2a2a;
+            color: #f7a600;
+        }
+        .dropdown-item a{
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .btn-login:hover {
+            border-color: #f7a600;
+        }
+
+        .btn-signup {
+            background-color: #f7a600;
+            color: #000000;
+        }
+
+        .btn-signup:hover {
+            background-color: #ffb833;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            color: #f7a600;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 60px;
+            position: relative;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn-primary {
+            background-color: #ff9500;
+            color: #000;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffaa33;
+            transform: translateY(-2px);
+        }
+
+        .help-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background-color: #ff9500;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            box-shadow: 0 4px 20px rgba(255, 149, 0, 0.4);
+            z-index: 1000;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            padding: 120px 60px;
+            text-align: center;
+            background: #000;
+            position: relative;
+        }
+
+        .steps-hero {
+            margin-bottom: 60px;
+        }
+
+        .steps-hero img {
+            max-width: 100px;
+            margin-bottom: 40px;
+        }
+
+        .steps-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .steps-section p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Grid */
+        .cards-section {
+            padding: 100px 60px;
+            background: #000;
+        }
+
+        .cards-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .cards-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 40px;
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 100px 60px;
+            background: #000;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #0a0a0a;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #ff9500;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Referral Section */
+        .referral-section {
+            padding: 100px 60px;
+            background: #000;
+        }
+
+        .referral-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 24px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .referral-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .referral-content p {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .referral-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .referral-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 60px;
+            background: #000;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            border-top: 1px solid #222;
+            padding: 30px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            color: #ff9500;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .faq-arrow {
+            color: #666;
+            font-size: 20px;
+        }
+
+        .terms {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terms h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .terms-arrow {
+            color: #666;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            padding: 60px 60px 40px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: #ff9500;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        /* Media Queries */
+                @media (max-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+
+            .nav-item dropdown {
+                display: none;
+            }
+
+            .nav-item {
+                display: none;
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .nav-right {
+                /* display: none; */
+            }
+
+            .icon-btn {
+                display: none;
+            }
+        }
+        @media (max-width: 1200px) {
+            .hero-content {
+                gap: 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 56px;
+            }
+
+            .cards-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                padding: 60px 40px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 48px;
+            }
+
+            .referral-card {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .cards-section,
+            .features-section,
+            .steps-section,
+            .referral-section,
+            .cta-section,
+            .faq-section,
+            .footer {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+                        .nav-item dropdown{
+                display: none;
+            }
+            .nav-item {
+                display: none;
+            }
+            .search-container{
+                display: none;
+            }
+            .nav-right{
+                /* display: none; */
+            }
+            .icon-btn{
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .steps-section h2,
+            .cards-section h2 {
+                font-size: 32px;
+            }
+
+            .cards-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .help-btn {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+                        .nav-item dropdown{
+                display: none;
+            }
+            .nav-item {
+                display: none;
+            }
+            .search-container{
+                display: none;
+            }
+            .nav-right{
+                /* display: none; */
+            }
+            .icon-btn{
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .btn-primary {
+                width: 100%;
+                padding: 14px 30px;
+            }
+
+            .cards-section,
+            .features-section,
+            .steps-section,
+            .referral-section,
+            .cta-section,
+            .faq-section,
+            .footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .referral-card {
+                padding: 30px 20px;
+            }
+
+            .feature-card,
+            .card {
+                padding: 30px 20px;
+            }
+                        .nav-item dropdown{
+                display: none;
+            }
+            .nav-item {
+                display: none;
+            }
+            .search-container{
+                display: none;
+            }
+            .nav-right{
+                /* display: none; */
+            }
+            .icon-btn{
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                BYB<span>IT</span> EU
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item dropdown">
+                    Buy Crypto
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Express Buy</div>
+                        <div class="dropdown-item">P2P Trading</div>
+                        <div class="dropdown-item">Third-Party Payment</div>
+                        <div class="dropdown-item">Fiat Deposit</div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown"> Markets</li>
+                <li class="nav-item dropdown">
+                    Trade
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Spot</div>
+                        <div class="dropdown-item">Derivatives</div>
+                        <div class="dropdown-item">Options</div>
+                        <div class="dropdown-item">Perpetuals</div>
+                    </div>
+                </li>
+                <li class="nav-item">Tools</li>
+                <li class="nav-item">Finance</li>
+                <li class="nav-item no-arrow">Card</li>
+                <li class="nav-item">Learn</li>
+                <li class="nav-item no-arrow">Rewards Hub</li>
+                <li class="nav-item dropdown">
+                    More
+                    <div class="dropdown-content">
+                        <div class="dropdown-item"><a href="./Bybit Press Room.html">Bybit Press Room</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Referral Program.html">Bybit Referral Program</a>
+                        </div>
+                        <div class="dropdown-item"><a href="./Bybit EU - Announcements.html">Bybit EU -
+                                Announcements</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Card -.html">Bybit Card</a></div>
+                    </div>
+                </li>
+            </ul>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search Coins">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-login">Log In</button>
+            <button class="btn btn-signup">Sign Up</button>
+            <button class="icon-btn">📤</button>
+            <button class="icon-btn">🌐</button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Spend Smart.<br>Earn 20% cashback</h1>
+                <p>Seamless spending. Effortless rewards. Exclusive to cardholders.</p>
+                <button class="btn-primary">Earn Now</button>
+            </div>
+            <div class="hero-image">
+                <img src="./img/Bybit Referral Program/spicer.png" alt="">
+     
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section">
+        <div class="steps-hero">
+            <img src="./img/Bybit Referral Program/cade.png" alt="">
+
+        </div>
+        <h2>3 Steps to unlock 20% cashback</h2>
+        <p>Earn on crypto payments in 5 categories: Travel, transport, fashion, restaurants, and beauty & wellness</p>
+        <button class="btn-primary">Get Bybit Card</button>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <h2>More Ways to Earn 20% Cashback</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="./img/Bybit Referral Program/wincup.jpeg" alt="">
+         
+                <h3>Everyday rewards</h3>
+                <p>Get 20% cashback on daily must-haves — from dining to transportation. Receive what you deserve a reward.</p>
+            </div>
+            <div class="card">
+                <img src="./img/Bybit Referral Program/journ.webp" alt="">
+           
+                <h3>Travel & explore</h3>
+                <p>Whether it's flights, hotels or experiences abroad, enjoy 20% cashback on your journeys. Make every trip even more rewarding.</p>
+            </div>
+            <div class="card">
+                <img src="./img/Bybit Referral Program/imgi_79_Plasma.jpeg" alt="">
+            
+                <h3>Power your crypto life</h3>
+                <p>Earn 20% back on subscriptions and tools like TradingView, Ledger, DeepSeek and more. Fund your tech-savvy lifestyle with smarter spending.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Free & Instant</h3>
+                <p>Instantly receive your Virtual Card with zero fees.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">Ø</div>
+                <h3>No annual, monthly or inactivation fees</h3>
+                <p>Enjoy complete freedom with no hidden charges.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">₿</div>
+                <h3>Exclusive cashback tokens</h3>
+                <p>Earn up to 20% cashback in USDC.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">%</div>
+                <h3>20% cashback Limited time offer</h3>
+                <p>Earn on crypto payments in 5 categories: travel, transport, fashion, restaurants, beauty & wellness</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✈</div>
+                <h3>Lounge access benefit</h3>
+                <p>Redeem reward points for global lounge access. VIPs enjoy 50% off.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛍</div>
+                <h3>VIP 100% rebate benefit</h3>
+                <p>Get full rebates on Netflix, Spotify, Prime, ChatGPT & TradingView. VIPs only.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Section -->
+    <section class="referral-section">
+        <div class="referral-card">
+            <div class="referral-content">
+                <h2>Bybit Card Referral Program</h2>
+                <p>Invite a friend to get a card and unlock rewards together! Get an additional 5 USDC bonus when you refer your friend this September</p>
+                <button class="btn-primary">Invite Now</button>
+            </div>
+            <div class="referral-image">
+                <img src="./img/Bybit Referral Program/onep.png" alt="">
+                <!-- <svg width="300" height="200" viewBox="0 0 300 200">
+                    <defs>
+                        <linearGradient id="megaphoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff9500;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ffaa33;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="100" y="120" width="100" height="60" rx="4" fill="#e0e0e0"/>
+                    <text x="115" y="155" font-family="Arial" font-size="10" font-weight="bold" fill="#000">BYBIT</text>
+                    <polygon points="50,100 100,80 100,140" fill="url(#megaphoneGrad)"/>
+                    <circle cx="50" cy="100" r="8" fill="#333"/>
+                    <circle cx="200" cy="80" r="25" fill="#4a9eff"/>
+                    <circle cx="175" cy="80" r="15" fill="#fff" opacity="0.3"/>
+                    <circle cx="220" cy="100" r="20" fill="#4a9eff"/>
+                    <circle cx="205" cy="100" r="12" fill="#fff" opacity="0.3"/>
+                </svg> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Spend smarter. Earn more</h2>
+        <button class="btn-primary">Join Now</button>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2>FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">How much cashback do I get?</div>
+                <div class="faq-arrow">›</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">When will I get my rewards?</div>
+                <div class="faq-arrow">›</div>
+            </div>
+            <div class="terms">
+                <h3>Terms & Conditions</h3>
+                <div class="terms-arrow">⌄</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About</h4>
+                <a href="#">Bybit Communities</a>
+                <a href="#">Announcements</a>
+                <a href="#">Fees & Transactions Overview</a>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <a href="#">One-Click Buy</a>
+                <a href="#">VIP Program</a>
+                <a href="#">Referral Program</a>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <a href="#">Submit a request or complaint</a>
+                <a href="#">Help Center</a>
+                <a href="#">Support Hub</a>
+                <a href="#">User Feedback</a>
+                <a href="#">Bybit Learn</a>
+                <a href="#">Trading Fee</a>
+                <a href="#">Authenticity Check</a>
+            </div>
+            <div class="footer-column">
+                <h4>Products</h4>
+                <a href="#">Trade</a>
+                <a href="#">Earn</a>
+                <a href="#">Bybit Card</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2025 Bybit.eu. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Terms</a>
+                <a href="#">Imprint (Impressum)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help Button -->
+    <div class="help-btn">?</div>
+</body>
+</html>

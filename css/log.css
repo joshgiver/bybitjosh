@@ -1,0 +1,149 @@
+* {
+    /* margin: 0; */
+    /* padding: 0; */
+    /* box-sizing: border-box; */
+    /* font-family: 'Poppins', sans-serif; */
+}
+body{
+    display: flex;
+    /* gap: none; */
+}
+/* .obo{
+    max-width: 50%;
+    background-color: aqua;
+    height: 600px;
+} */
+.firstmain {
+    max-width: 80%;
+    height: 600px;
+    background-color: black;
+
+
+}
+
+.text {
+    background-color: rgb(162, 7, 7);
+    display: flex;
+    height: 250px;
+    gap: 170px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* margin: auto; */
+}
+
+.text img {
+    width: 100px;
+    font-size: 70px;
+}
+
+.text1 h1 {
+    color: aliceblue;
+    display: block;
+    font-size: 50px;
+    text-align: center;
+
+}
+
+.text2 {
+    /* font-size: 120px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.text2 img {
+    width: 150px;
+    justify-content: center;
+    align-items: center;
+}
+
+.secoundmain {
+    width: 100%;
+    height: 600px;
+    background-color: rgb(253, 9, 9);
+    /* justify-content: center; */
+    /* display: flex; */
+    /* gap: 50px; */
+    /* align-items: center; */
+    /* display: flex; */
+    /* display: contents; */
+}
+
+.ogo {
+    display: block;
+
+    
+}
+
+.maintext {
+    max-width: 100%;
+    height: 100px;
+    background-color: rgb(249, 3, 3);
+    display: flex;
+    gap: 380px;
+    justify-content: center;
+    align-items: center;
+}
+
+.maintext2 {
+    max-width: 100%;
+    height: 30px;
+    background-color: rgb(24, 24, 115);
+    /* display: block; */
+    gap: 50px;
+    display: flex;
+    /* text-decoration-thickness: ; */
+    /* padding: 20px; */
+    /* justify-content: center; */
+}
+
+.maintext2 h3 {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.omo{
+    display: flex;
+    max-width: 100%;
+    background-color: salmon;
+    height: 300px;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+.threemain{
+    max-width: 200%;
+    height: 100px;
+    background-color: rgb(255, 255, 255);
+    display: block;
+    justify-content: center;
+    align-items: center;
+     margin: 30px;
+     gap: 20px;
+}
+.email {
+    /* width: 40%; */
+    /* height: 50px; */
+    border-radius: 10px;
+    /* padding: 10px; */
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    /* text-align: center; */
+    padding:15px ;
+}
+.password {
+    /* width: 40%; */
+    /* height: 50px; */
+    border-radius: 10px;
+    /* padding: 10px; */
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    /* text-align: center; */
+    padding:15px ;
+}

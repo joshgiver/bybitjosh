@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bybit EU - Announcements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #1a1a1a;
+        }
+               .navbar {
+            background-color: #000000;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            color: #ffffff;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #f7a600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #f7a600;
+        }
+
+        .nav-item::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .nav-item.no-arrow::after {
+            content: '';
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 8px;
+            padding: 8px 0;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            /* width: 60%; */
+            /* margin: 4px; */
+            /* border-radius: 10px; */
+            /* background-color: rgb(51, 51, 51); */
+            /* box-shadow: 30px 30px 30px rgba(255, 255, 255, 0.1); */
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #2a2a2a;
+            color: #f7a600;
+        }
+        .dropdown-item a{
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .btn-login:hover {
+            border-color: #f7a600;
+        }
+
+        .btn-signup {
+            background-color: #f7a600;
+            color: #000000;
+        }
+
+        .btn-signup:hover {
+            background-color: #ffb833;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            color: #f7a600;
+        }
+        /* Header */
+        .header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background-color: #ffc107;
+            color: black;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .search {
+            background-color: #2a2a2a;
+            padding: 8px 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search input {
+            background: none;
+            border: none;
+            color: white;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-signup {
+            background-color: #ffc107;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Banner */
+        .banner {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .btn-banner {
+            background-color: #ffc107;
+            color: black;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Content */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            gap: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .sidebar-item {
+            padding: 15px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .sidebar-item.active {
+            border-left-color: #ffc107;
+            background-color: #f9f9f9;
+            font-weight: 600;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+        }
+
+        .announcement {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .announcement-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #fff5e6;
+            color: #ff9800;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .announcement h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .highlight {
+            background-color: #fff8e1;
+            color: #ff9800;
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .announcement-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .category-badge {
+            background-color: #f5f5f5;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .page-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .page-btn.active {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: black;
+            font-weight: 600;
+        }
+
+        .page-btn:hover:not(.active) {
+            background-color: #f5f5f5;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 40px 40px;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+            }
+
+            .sidebar-item {
+                white-space: nowrap;
+                padding: 10px 15px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .sidebar-item.active {
+                border-left: none;
+                border-bottom-color: #ffc107;
+            }
+
+            .header {
+                padding: 0 20px;
+            }
+
+            .banner {
+                padding: 40px 20px;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 15px 20px;
+            }
+
+            .nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .search input {
+                width: 100%;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+
+            .banner p {
+                font-size: 14px;
+            }
+
+            .announcement {
+                padding: 20px 15px;
+            }
+
+            .announcement h2 {
+                font-size: 16px;
+            }
+
+            .announcement-header {
+                flex-direction: column;
+            }
+
+            .pagination {
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .page-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .footer {
+                padding: 40px 20px 30px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 4px;
+            }
+
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-right {
+                gap: 10px;
+            }
+
+            .btn-login,
+            .btn-signup {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .banner h1 {
+                font-size: 20px;
+            }
+
+            .announcement-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .highlight {
+                font-size: 13px;
+                padding: 10px;
+            }
+            .nav-item dropdown{
+                display: none;
+            }
+        }
+
+        .newsletter {
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .newsletter h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 400px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: #ffc107;
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .social {
+            margin-bottom: 30px;
+        }
+
+        .social h4 {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background-color: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #999;
+        }
+        
+    </style>
+</head>
+<body>
+        <!-- <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                BYB<span>IT</span> EU
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item dropdown">
+                    Buy Crypto
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Express Buy</div>
+                        <div class="dropdown-item">P2P Trading</div>
+                        <div class="dropdown-item">Third-Party Payment</div>
+                        <div class="dropdown-item">Fiat Deposit</div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown"> Markets</li>
+                <li class="nav-item dropdown">
+                    Trade
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Spot</div>
+                        <div class="dropdown-item">Derivatives</div>
+                        <div class="dropdown-item">Options</div>
+                        <div class="dropdown-item">Perpetuals</div>
+                    </div>
+                </li>
+                <li class="nav-item">Tools</li>
+                <li class="nav-item">Finance</li>
+                <li class="nav-item no-arrow">Card</li>
+                <li class="nav-item">Learn</li>
+                <li class="nav-item no-arrow">Rewards Hub</li>
+                <li class="nav-item dropdown">
+                    More
+                    <div class="dropdown-content">
+                        <div class="dropdown-item"><a href="./Bybit Press Room.html">Bybit Press Room</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Referral Program.html">Bybit Referral Program</a>
+                        </div>
+                        <div class="dropdown-item"><a href="./Bybit EU - Announcements.html">Bybit EU -
+                                Announcements</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Card -.html">Bybit Card</a></div>
+                    </div>
+                </li>
+            </ul>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search Coins">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-login">Log In</button>
+            <button class="btn btn-signup">Sign Up</button>
+            <button class="icon-btn">📤</button>
+            <button class="icon-btn">🌐</button>
+        </div>
+    </nav> -->
+    <!-- Header -->
+    <header class="header">
+        <div style="display: flex; align-items: center; gap: 30px;">
+            <div class="logo">
+                <span>BYBIT</span> EU
+            </div>
+            <nav class="nav">
+                <a href="#">Buy Crypto</a>
+                <a href="#">Spot</a>
+                <div class="search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search all articles">
+                </div>
+            </nav>
+        </div>
+        <div class="header-right">
+            <button class="btn-login">Log In</button>
+            <button class="btn-signup">Sign Up</button>
+            <span>🌐</span>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h1>Announcement</h1>
+        <p>Be in the know on the latest happenings at Bybit EU — new products, our latest trading pairs and more!</p>
+        <button class="btn-banner"><img src="./img/section1/gift 11.jpeg" alt=""> Sign Up Now</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-item active">ALL</div>
+            <div class="sidebar-item">New Listings</div>
+            <div class="sidebar-item">Latest Activities</div>
+            <div class="sidebar-item">Latest Bybit News</div>
+            <div class="sidebar-item">Partnership Announcement</div>
+            <div class="sidebar-item">Maintenance Updates</div>
+            <div class="sidebar-item">Delistings</div>
+            <div class="sidebar-item">More</div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <!-- Announcement 1 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>Top Up Instantly with iDEAL</h2>
+                        <div class="highlight">
+                            The Bybit EU team is pleased to announce that iDEAL is now available as a payment method on Bybit EU.
+                        </div>
+                        <div class="announcement-meta">
+                            <span>Sep 26, 2025</span>
+                            <span class="category-badge">Maintenance Updates</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 2 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>[NL new user] iDEAL launch: Top up 100 USDC with iDEAL & get 25 USDC instantly!</h2>
+                        <div class="announcement-meta">
+                            <span>Sep 26, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 3 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>DCA & Spot Grid Bots are now live!</h2>
+                        <div class="announcement-meta">
+                            <span>Sep 24, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 4 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>[NL exclusive] 🎉 Migration Special: Trade & Earn VIP Access</h2>
+                        <div class="highlight">
+                            Your reward: Get VIP status for 2 weeks — enjoy lower fees, higher cashback & more perks!
+                        </div>
+                        <div class="announcement-meta">
+                            <span>Sep 22, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 5 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>[PL Exclusive] Buy crypto with BLIK or ZEN: 0 fees on One-Click Buy</h2>
+                        <div class="highlight">
+                            Buy at least 100 USDC and enjoy 0 fees on your transaction! Fee coverage applies once per user, up to $5 (or its equivalent).
+                        </div>
+                        <div class="announcement-meta">
+                            <span>Sep 16, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 6 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>[NL exclusive] Spin-Tacular: 100 USDC for everyone and spin to win up to 1,000 USDC!</h2>
+                        <div class="highlight">
+                            Everyone can trade to earn 100 USDC instantly. You can also complete tasks to earn 600+ lucky draw entries. Each draw guarantees 1 to 1,000 USDC!
+                        </div>
+                        <div class="announcement-meta">
+                            <span>Sep 9, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 7 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>Bybit EU Group applies for MiFID II license to expand derivatives offering in Europe</h2>
+                        <div class="announcement-meta">
+                            <span>Sep 5, 2025</span>
+                            <span class="category-badge">Latest Bybit News</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 8 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>[EU New User Exclusive] Earn 20% Cashback with Bybit Card</h2>
+                        <div class="highlight">
+                            Limited-time promotion! Enjoy 20% cashback with the newly launched Bybit Card.
+                        </div>
+                        <div class="announcement-meta">
+                            <span>Sep 3, 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 9 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>WSOT EU 2025: Battle for glory and up to 1,000,000 USDC prize pool!</h2>
+                        <div class="announcement-meta">
+                            <span>Aug 25, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 10 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>WSOT EU 2025 registration is now open, 1,000,000 USDC prize pool awaits!</h2>
+                        <div class="announcement-meta">
+                            <span>Aug 18, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 11 -->
+            <article class="announcement">
+                <div class="announcement-header">
+                    <span class="tag">Top</span>
+                    <div style="flex: 1;">
+                        <h2>Get up to 50 USDC free on your first $100 top-up!</h2>
+                        <div class="announcement-meta">
+                            <span>Aug 9, 2025</span>
+                            <span class="category-badge">Latest Activities</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Announcement 12 -->
+            <article class="announcement">
+                <h2>Bybit EU lists ZIG on Spot</h2>
+                <div class="announcement-meta">
+                    <span>Sep 29, 2025</span>
+                    <span class="category-badge">Latest Activities</span>
+                </div>
+            </article>
+
+            <!-- Announcement 13 -->
+            <article class="announcement">
+                <h2>Bybit WSOT EU 2025 concludes with record-breaking success!</h2>
+                <div class="announcement-meta">
+                    <span>Sep 17, 2025</span>
+                    <span class="category-badge">Latest Activities</span>
+                </div>
+            </article>
+
+            <!-- Announcement 14 -->
+            <article class="announcement">
+                <h2>Bybit EU Community Prediction: Predict MNT Price and qualify to Win 500 USDC</h2>
+                <div class="announcement-meta">
+                    <span>Sep 15, 2025</span>
+                    <span class="category-badge">Latest Activities</span>
+                </div>
+            </article>
+
+            <!-- Announcement 15 -->
+            <article class="announcement">
+                <h2>Physical Bybit Card Now Available!</h2>
+                <div class="highlight">
+                    The Physical Bybit Card is finally here for all eligible EEA users!
+                </div>
+                <div class="announcement-meta">
+                    <span>Sep 15, 2025</span>
+                    <span class="category-badge">More</span>
+                </div>
+            </article>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn">&lt;</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn">&gt;</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="newsletter">
+            <h3>Be the first to get critical insights and analysis of the crypto world, subscribe now to our newsletter.</h3>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        <div class="footer-links">
+            <a href="#">Terms of Service</a>
+            <span style="color: #666;">|</span>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <div class="social">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <div class="social-icon">📷</div>
+                <div class="social-icon">𝕏</div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Bybit.eu. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

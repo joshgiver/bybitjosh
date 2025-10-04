@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Tax Compilation - Bybit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+        }
+
+        /* Hero Section */
+        .tax-hero {
+            background: linear-gradient(135deg, #0f1729 0%, #1a2642 100%);
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tax-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent);
+            border-radius: 50%;
+        }
+
+        .tax-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tax-hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .tax-hero-left {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .tax-hero-left h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .tax-hero-left p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .tax-hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Calculator Illustration */
+        .calculator-illustration {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .calc-document {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 20px;
+            width: 280px;
+            height: 320px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .calc-top-circle {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #6366f1;
+            border-radius: 50%;
+        }
+
+        .calc-lines {
+            position: absolute;
+            top: 70px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-line {
+            height: 6px;
+            background: #6366f1;
+            border-radius: 3px;
+        }
+
+        .calc-line:nth-child(1) { width: 120px; }
+        .calc-line:nth-child(2) { width: 100px; }
+        .calc-line:nth-child(3) { width: 110px; }
+
+        .calc-bottom-lines {
+            position: absolute;
+            bottom: 80px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-bottom-line {
+            height: 4px;
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 2px;
+        }
+
+        .calc-bottom-line:nth-child(1) { width: 100px; }
+        .calc-bottom-line:nth-child(2) { width: 80px; }
+        .calc-bottom-line:nth-child(3) { width: 90px; }
+
+        .calc-chart {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            width: 100px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .calculator-device {
+            position: absolute;
+            left: -20px;
+            bottom: -20px;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            border-radius: 15px;
+            padding: 20px 15px;
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .calc-display {
+            background: #fff;
+            border-radius: 8px;
+            height: 45px;
+            margin-bottom: 15px;
+            border: 3px solid #6366f1;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .calc-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            background: #fbbf24;
+        }
+
+        .calc-btn:nth-child(4),
+        .calc-btn:nth-child(8),
+        .calc-btn:nth-child(12),
+        .calc-btn:nth-child(16) {
+            background: #6366f1;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: #f9fafb;
+            padding: 80px 20px;
+        }
+
+        .steps-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+        }
+
+        .steps-timeline {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 0;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 33%;
+            height: 100%;
+            background: #fbbf24;
+        }
+
+        .step-item {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .step-description {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .step-dot {
+            width: 16px;
+            height: 16px;
+            background: #fbbf24;
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+            left: 0;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #fbbf24;
+        }
+
+        .create-api-btn {
+            padding: 15px 40px;
+            background: #fbbf24;
+            border: none;
+            border-radius: 8px;
+            color: #1a1a1a;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .create-api-btn:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Tax Partners Section */
+        .partners-section {
+            background: #fff;
+            padding: 80px 20px;
+        }
+
+        .partners-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .partners-description {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            max-width: 800px;
+        }
+
+        .partners-placeholder {
+            background: #f9fafb;
+            border: 2px dashed #e5e7eb;
+            border-radius: 12px;
+            padding: 80px 40px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .placeholder-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .placeholder-text {
+            font-size: 16px;
+            color: #9ca3af;
+            margin-bottom: 20px;
+        }
+
+        .login-link {
+            color: #fbbf24;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: #f9fafb;
+            padding: 80px 20px;
+        }
+
+        .faq-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1a1a1a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f9fafb;
+        }
+
+        .faq-icon {
+            color: #fbbf24;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 30px 25px 30px;
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Help Button */
+        .help-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: #fbbf24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .help-button:hover {
+            transform: scale(1.1);
+        }
+
+        .help-icon {
+            font-size: 24px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .tax-hero-content {
+                gap: 40px;
+            }
+
+            .tax-hero-left h1 {
+                font-size: 40px;
+            }
+
+            .calculator-illustration {
+                max-width: 350px;
+            }
+
+            .calc-document {
+                width: 240px;
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tax-hero {
+                padding: 60px 20px;
+            }
+
+            .tax-hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tax-hero-left {
+                max-width: 100%;
+            }
+
+            .tax-hero-left h1 {
+                font-size: 32px;
+            }
+
+            .tax-hero-left p {
+                font-size: 16px;
+            }
+
+            .calculator-illustration {
+                max-width: 300px;
+            }
+
+            .steps-section h2,
+            .partners-section h2,
+            .faq-section h2 {
+                font-size: 28px;
+            }
+
+            .steps-timeline {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+
+            .step-item {
+                padding-left: 30px;
+            }
+
+            .step-dot {
+                left: 0;
+                top: 5px;
+            }
+
+            .step-description {
+                max-width: 100%;
+            }
+
+            .faq-question {
+                padding: 20px;
+                font-size: 15px;
+            }
+
+            .faq-answer {
+                padding: 0 20px;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tax-hero {
+                padding: 40px 15px;
+            }
+
+            .tax-hero-left h1 {
+                font-size: 26px;
+            }
+
+            .tax-hero-left p {
+                font-size: 15px;
+            }
+
+            .calculator-illustration {
+                max-width: 250px;
+            }
+
+            .calc-document {
+                width: 200px;
+                height: 240px;
+            }
+
+            .calculator-device {
+                padding: 15px 12px;
+            }
+
+            .calc-btn {
+                width: 30px;
+                height: 30px;
+            }
+
+            .steps-section,
+            .partners-section,
+            .faq-section {
+                padding: 50px 15px;
+            }
+
+            .step-number {
+                font-size: 36px;
+            }
+
+            .create-api-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+
+            .partners-placeholder {
+                padding: 50px 20px;
+            }
+
+            .placeholder-icon {
+                font-size: 60px;
+            }
+
+            .help-button {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .help-icon {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="tax-hero">
+        <div class="tax-container">
+            <div class="tax-hero-content">
+                <div class="tax-hero-left">
+                    <h1>Trade and Enjoy Seamless Tax Compilation</h1>
+                    <p>Export, track and file your taxes with our tax partners</p>
+                </div>
+                <div class="tax-hero-right">
+                    <div class="calculator-illustration">
+                        <div class="calc-document">
+                            <div class="calc-top-circle"></div>
+                            <div class="calc-lines">
+                                <div class="calc-line"></div>
+                                <div class="calc-line"></div>
+                                <div class="calc-line"></div>
+                            </div>
+                            <div class="calc-bottom-lines">
+                                <div class="calc-bottom-line"></div>
+                                <div class="calc-bottom-line"></div>
+                                <div class="calc-bottom-line"></div>
+                            </div>
+                            <div class="calc-chart"></div>
+                        </div>
+                        <div class="calculator-device">
+                            <div class="calc-display"></div>
+                            <div class="calc-buttons">
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                                <div class="calc-btn"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section">
+        <div class="tax-container">
+            <h2>How to Start Crypto Tax Compilation</h2>
+            
+            <div class="steps-timeline">
+                <div class="timeline-line">
+                    <div class="timeline-progress"></div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <div class="step-number">1</div>
+                    <p class="step-description">Set up your Google 2FA. Retrieve your transactions via API and enter a name for the API key</p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <div class="step-number">2</div>
+                    <p class="step-description">Select your preferred tax partners</p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <div class="step-number">3</div>
+                    <p class="step-description">Set up your ready-to-file tax report in a matter of minutes!</p>
+                </div>
+            </div>
+
+            <button class="create-api-btn">Create Tax API</button>
+        </div>
+    </section>
+
+    <!-- Tax Partners Section -->
+    <section class="partners-section">
+        <div class="tax-container">
+            <h2>Our Tax Partners</h2>
+            <p class="partners-description">Connect with any of our tax partners with your wallet, blockchain or service for portfolio tracking and calculating crypto taxes.</p>
+            
+            <div class="partners-placeholder">
+                <div class="placeholder-icon">📄❓</div>
+                <p class="placeholder-text">Log in to view tax partners</p>
+                <a href="#" class="login-link">Log in to view more!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="tax-container">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I have to pay taxes when I trade cryptocurrency?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>It depends on your country's taxation requirements. For more information, please refer to your respective country's 2022 tax guide and update on cryptocurrency.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Are there any costs associated with filling taxes via the third-party vendors through API?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The costs vary depending on the tax partner you choose. Please check with your selected tax partner for their specific pricing structure.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I create the Tax API on Bybit?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To create a Tax API on Bybit, navigate to your account settings, enable Google 2FA if you haven't already, then go to the API Management section and create a new API key specifically for tax purposes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Button -->
+    <div class="help-button">
+        <span class="help-icon">?</span>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-icon').textContent = '▼';
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+                element.querySelector('.faq-icon').textContent = '▲';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bybit Press Room</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #322e2e;
+            color: #333;
+            line-height: 1.6;
+        }
+                .navbar {
+            background-color: #000000;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            color: #ffffff;
+            /* gap: 0px; */
+            /* width: 100%; */
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #f7a600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #f7a600;
+        }
+
+        .nav-item::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .nav-item.no-arrow::after {
+            content: '';
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 8px;
+            padding: 8px 0;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            /* width: 60%; */
+            /* margin: 4px; */
+            /* border-radius: 10px; */
+            /* background-color: rgb(51, 51, 51); */
+            /* box-shadow: 30px 30px 30px rgba(255, 255, 255, 0.1); */
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #2a2a2a;
+            color: #f7a600;
+        }
+        .dropdown-item a{
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .btn-login:hover {
+            border-color: #f7a600;
+        }
+
+        .btn-signup {
+            background-color: #f7a600;
+            color: #000000;
+        }
+
+        .btn-signup:hover {
+            background-color: #ffb833;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            color: #f7a600;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background-color: #fff;
+            padding: 40px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* About Section */
+        .about-events {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .about-card, .events-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .about-card h2, .events-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .about-actions {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-actions a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .about-actions a:after {
+            content: '→';
+        }
+
+        /* Events Section */
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .more-link {
+            color: #f7931a;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .more-link:after {
+            content: '→';
+        }
+
+        .event-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .event-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .book-btn {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Livestream Section */
+        .livestream {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .livestream-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+
+        .stream-card {
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .stream-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .stream-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(123, 97, 255, 0.9);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stream-badge.replay {
+            background: rgba(247, 147, 26, 0.9);
+        }
+
+        .stream-info {
+            padding: 15px;
+            background: #fff;
+        }
+
+        .stream-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stream-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .watch-replay-btn {
+            background: #f7931a;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Breaking News Section */
+        .breaking-news {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .breaking-news h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .news-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .news-image {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .news-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .news-meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .news-content p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Recent News Section */
+        .recent-news {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            color: #999;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            padding-bottom: 10px;
+        }
+
+        .tab.active {
+            color: #333;
+            border-bottom: 2px solid #f7931a;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .news-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .news-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-card-content {
+            padding: 20px;
+        }
+
+        .news-card-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .news-card-meta {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        /* Brand Assets Section */
+        .brand-assets {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .brand-assets h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .asset-item {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            padding: 30px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .asset-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-preview {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .asset-preview img {
+            max-width: 100%;
+            max-height: 200px;
+        }
+
+        .asset-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .asset-info p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .nav-arrow.left {
+            left: -20px;
+        }
+
+        .nav-arrow.right {
+            right: -20px;
+        }
+                @media (max-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+
+            .nav-item dropdown {
+                display: none;
+            }
+
+            .nav-item {
+                display: none;
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .nav-right {
+                /* display: none; */
+            }
+
+            .icon-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .about-events {
+                grid-template-columns: 1fr;
+            }
+
+            .livestream-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-main {
+                grid-template-columns: 1fr;
+            }
+
+            .asset-item {
+                grid-template-columns: 1fr;
+            }
+            .nav-item dropdown{
+                display: none;
+            }
+            .nav-item {
+                display: none;
+            }
+            .search-container{
+                display: none;
+            }
+            .nav-right{
+                /* display: none; */
+            }
+            .icon-btn{
+                display: none;
+            }
+            .navbar{
+                /* gap: 2px; */
+                /* width: 100%; */
+            }
+        }
+    </style>
+</head>
+<body>
+        <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                BYB<span>IT</span> EU
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item dropdown">
+                    Buy Crypto
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Express Buy</div>
+                        <div class="dropdown-item">P2P Trading</div>
+                        <div class="dropdown-item">Third-Party Payment</div>
+                        <div class="dropdown-item">Fiat Deposit</div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown"> Markets</li>
+                <li class="nav-item dropdown">
+                    Trade
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Spot</div>
+                        <div class="dropdown-item">Derivatives</div>
+                        <div class="dropdown-item">Options</div>
+                        <div class="dropdown-item">Perpetuals</div>
+                    </div>
+                </li>
+                <li class="nav-item">Tools</li>
+                <li class="nav-item">Finance</li>
+                <li class="nav-item no-arrow">Card</li>
+                <li class="nav-item">Learn</li>
+                <li class="nav-item no-arrow">Rewards Hub</li>
+                <li class="nav-item dropdown">
+                    More
+                    <div class="dropdown-content">
+                        <div class="dropdown-item"><a href="./Bybit Press Room.html">Bybit Press Room</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Referral Program.html">Bybit Referral Program</a>
+                        </div>
+                        <div class="dropdown-item"><a href="./Bybit EU - Announcements.html">Bybit EU -
+                                Announcements</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Card -.html">Bybit Card</a></div>
+                    </div>
+                </li>
+            </ul>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search Coins">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-login">Log In</button>
+            <button class="btn btn-signup">Sign Up</button>
+            <button class="icon-btn">📤</button>
+            <button class="icon-btn">🌐</button>
+        </div>
+    </nav>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h1>Bybit Press</h1>
+            <p>Welcome to the Bybit Press Room, your go-to official source for breaking news, event updates, and in-depth insights from Bybit.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- About and Events Section -->
+        <div class="about-events">
+            <div class="about-card">
+                <h2>About Bybit</h2>
+                <p>Bybit is the world's second-largest cryptocurrency exchange by trading volume, empowering over 60 million users. As Bybit is redefining openness in the decentralized world by creating a simpler, open and equal ecosystem for everyone. Bybit bridges the gap between TradFi and DeFi, empowering builders, creators, and enthusiasts to unlock the full potential of Web3.</p>
+                
+                <div class="about-actions">
+                    <a href="#">Find out More</a>
+                    <a href="#">Proof of Reserves</a>
+                </div>
+            </div>
+
+            <div class="events-card">
+                <div class="events-header">
+                    <h2>Events</h2>
+                    <a href="#" class="more-link">More</a>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-content">
+                        <h3>Bybit CEO Ben Zhou Strengthens Indonesia Focus at Coinfest Asia 2025 and Co-Hosts Strategic Event with...</h3>
+                        <div class="event-date">Sep 3, 2025</div>
+                    </div>
+                    <button class="book-btn">Book</button>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-content">
+                        <h3>Bybit Rising Fund Joins Forces with Ceylon Cash to Ready Sri Lankan Youth for Web3-Enabled Economy</h3>
+                        <div class="event-date">Sep 2, 2025</div>
+                    </div>
+                    <button class="book-btn">Book</button>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-content">
+                        <h3>Bybit Presents "Chicken Trader": The World's First Poultry-Powered Trading Showdown Livestream</h3>
+                        <div class="event-date">May 22, 2025</div>
+                    </div>
+                    <button class="book-btn">Book</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Livestream Section -->
+        <div class="livestream">
+            <div class="section-header">
+                <h2>Livestream</h2>
+                <a href="#" class="more-link">More</a>
+            </div>
+            
+            <div class="livestream-grid">
+                <button class="nav-arrow left">‹</button>
+                
+                <div class="stream-card">
+                    <div style="position: relative;">
+                        <img src="./img/press img/imgi_94_wsot_winners_2025.jpeg" class="stream-thumbnail" alt="WSOT Closing">
+                        <div class="stream-badge">Preview</div>
+                        <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">10/01 08:00 UTC</div>
+                    </div>
+                    <div class="stream-info">
+                        <h3>[Global Special] Reshaped and Rewarded: WSOT Winners' Circle</h3>
+                        <div class="stream-meta">
+                            <span>🎯 Bybit Official</span>
+                            <span>0 Subscribers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stream-card">
+                    <div style="position: relative;">
+                        <img src="./img/press img/imgi_95_EN_2509-T67236_MNT_GTM_Livestream_800x450.webp" class="stream-thumbnail" alt="MNT Journey">
+                        <div class="stream-badge replay">Replay</div>
+                        <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">09/26 08:00 UTC</div>
+                    </div>
+                    <div class="stream-info">
+                        <h3>Your MNT journey starts here: Get your all-access pass to Bybit and share $2000 in MNT...</h3>
+                        <div class="stream-meta">
+                            <span>🎯 Bybit Official</span>
+                            <span>73,025 Views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stream-card">
+                    <div style="position: relative;">
+                        <img src="./img/press img/imgi_96_EN_Row8_BackstageWithBen-34_800x450.webp" class="stream-thumbnail" alt="Backstage with Ben">
+                        <div class="stream-badge replay">Replay</div>
+                        <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">09/22 14:00 UTC</div>
+                    </div>
+                    <div class="stream-info">
+                        <h3>Backstage with Ben Ep. 34: Global launches, Web3 innovation & new records at WSOT 2025</h3>
+                        <button class="watch-replay-btn">Watch Replay</button>
+                    </div>
+                </div>
+
+                <button class="nav-arrow right">›</button>
+            </div>
+        </div>
+
+        <!-- Breaking News Section -->
+        <div class="breaking-news">
+            <h2>Breaking News</h2>
+            <div class="news-main">
+                <div>
+                    <img src="./img/press img/imgi_34_MOU_Da_Nang.png" class="news-image" alt="MOU Signing">
+                </div>
+                <div class="news-content">
+                    <h3>Bybit Signs MOU with Da Nang People's Committee to Advance Vietnam's Digital Asset Future</h3>
+                    <div class="news-meta">Sep 17, 2025 · 0 min read</div>
+                    <p>Bybit, the world's second-largest cryptocurrency exchange by trading volume, announced the signing of a Memorandum of Understanding (MOU) with the People's Committee of Da Nang City, the Abu Dhabi Blockchain Center (ADBC),...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent News Section -->
+        <div class="recent-news">
+            <div class="section-header">
+                <h2>Recent News</h2>
+                <a href="#" class="more-link">More</a>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active">All</div>
+                <div class="tab">MNT</div>
+                <div class="tab">RWA</div>
+                <div class="tab">BBU</div>
+                <div class="tab">Bybit EU</div>
+                <div class="tab">CSR</div>
+                <div class="tab">Super6Bybit</div>
+                <div class="tab">Token2049</div>
+                <div class="tab">VIP</div>
+                <div class="tab">WSOT</div>
+                <div class="tab">Compliance</div>
+                <div class="tab">Award</div>
+                <div class="tab">Trading Tools</div>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="./img/press img/imgi_35_Bybit_KZ_white.jpeg" class="news-card-image" alt="Kazakhstan">
+                    <div class="news-card-content">
+                        <h3>Bybit Kazakhstan Launches Pilot for QR-Based Digital Asset Payments as...</h3>
+                        <div class="news-card-meta">Sep 29, 2025 · 3 min read</div>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="./img/press img/imgi_36_lazarus.jpeg" class="news-card-image" alt="VIP Portal">
+                    <div class="news-card-content">
+                        <h3>Bybit Launches Dedicated VIP Portal for Stolen Fund Inflow Reporting</h3>
+                        <div class="news-card-meta">Sep 29, 2025 · 0 min read</div>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="./img/press img/imgi_79_Plasma.jpeg" class="news-card-image" alt="Plasma">
+                    <div class="news-card-content">
+                        <h3>Bybit Partners With Plasma to List XPL and Unlock Zero-Fee USDT Transfers</h3>
+                        <div class="news-card-meta">Sep 26, 2025 · 0 min read</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-grid" style="margin-top: 20px;">
+                <div class="news-card">
+                    <img src="./img/press img/imgi_80_Bybit_new_logo.jpeg" class="news-card-image" alt="Block Scholes">
+                    <div class="news-card-content">
+                        <h3>Bybit X Block Scholes Report: BTC Volatility Hits Historic Lows, Skew...</h3>
+                        <div class="news-card-meta">Sep 26, 2025 · 0 min read</div>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="./img/press img/imgi_81_EN_2509-T67697_Daily_Treasure_Hunt_Q4_1600x900.jpeg" class="news-card-image" alt="Treasure Hunt">
+                    <div class="news-card-content">
+                        <h3>Bybit Brings Back Daily Treasure Hunt With October's "Hot Token Rush"</h3>
+                        <div class="news-card-meta">Sep 26, 2025 · 0 min read</div>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/400x200/2d2d2d/f7931a?text=MNT+Card" class="news-card-image" alt="MNT Card">
+                    <div class="news-card-content">
+                        <h3>Bybit Card & Pay: Extra MNT Cashback and Fee-Free Spending</h3>
+                        <div class="news-card-meta">Sep 26, 2025 · 0 min read</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Assets Section -->
+        <div class="brand-assets">
+            <h2>Brand Assets</h2>
+            
+            <div class="asset-item">
+                <div class="asset-preview">
+                    <img src="./img/press img/imgi_125_Ben_landscape_cropped.png" alt="Leadership">
+                </div>
+                <div class="asset-info">
+                    <h3>Leadership</h3>
+                    <p>Find High-res headshots of the Bybit leadership team.</p>
+                    <button class="download-btn">Download</button>
+                </div>
+            </div>
+
+            <div class="asset-item">
+                <div class="asset-preview" style="background: #fff;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 10px;">
+                            BYB<span style="color: #f7931a;">I</span>T
+                        </div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">#TheCryptoArk and</div>
+                        <div style="color: #f7931a; font-weight: 600;">Gateway to Web3</div>
+                    </div>
+                </div>
+                <div class="asset-info">
+                    <h3>Logo</h3>
+                    <p>Download the official Bybit workmark for use on light and dark background.</p>
+                    <button class="download-btn">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

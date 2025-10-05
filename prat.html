@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bybit - Cryptocurrency Trading Platform</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
     <style>
         * {
             margin: 0;
@@ -19,7 +21,7 @@
             background: #000;
         }
 
-        .navbar {
+        /* .navbar {
             background-color: #000000;
             height: 56px;
             display: flex;
@@ -111,9 +113,9 @@
             /* border-radius: 10px; */
             /* background-color: rgb(51, 51, 51); */
             /* box-shadow: 30px 30px 30px rgba(255, 255, 255, 0.1); */
-            transition: background-color 0.2s;
-        }
-
+            /* transition: background-color 0.2s; */
+        /* } */
+/* 
         .dropdown-item a {
             color: white;
         }
@@ -198,11 +200,11 @@
 
         .icon-btn:hover {
             color: #f7a600;
-        }
+        } */
 
-        /* Hero Section */
+        
 
-        .hero {
+        /* .hero {
             background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
             padding: 80px 20px 60px;
             position: relative;
@@ -217,8 +219,196 @@
             width: 50%;
             height: 100%;
             background: radial-gradient(circle at top right, rgba(255, 140, 0, 0.1), transparent);
+        }  */
+                  .navbar {
+            background-color: #000000;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            color: #ffffff;
+            position: relative;
         }
 
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #f7a600;
+        }
+
+        .menu-icon {
+            display: none;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 24px;
+            padding: 8px;
+        }
+
+        .menu-icon:hover {
+            color: #f7a600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #f7a600;
+        }
+
+        .nav-item::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .nav-item.no-arrow::after {
+            content: '';
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 8px;
+            padding: 8px 0;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #2a2a2a;
+            color: #f7a600;
+        }
+
+        .dropdown-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .btn-login:hover {
+            border-color: #f7a600;
+        }
+
+        .btn-signup {
+            background-color: #f7a600;
+            color: #000000;
+        }
+
+        .btn-signup:hover {
+            background-color: #ffb833;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            color: #f7a600;
+        }
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -1046,7 +1236,7 @@
                 max-width: 1320px;
             }
 
-            .nav-item dropdown {
+            /* .nav-item dropdown {
                 display: none;
             }
 
@@ -1059,12 +1249,12 @@
             }
 
             .nav-right {
-                /* display: none; */
+                
             }
 
             .icon-btn {
                 display: none;
-            }
+            } */
         }
 
         @media (max-width: 1024px) {
@@ -1096,7 +1286,7 @@
             .footer-content {
                 grid-template-columns: repeat(2, 1fr);
             }
-
+/* /* 
             .nav-item dropdown {
                 display: none;
             }
@@ -1111,11 +1301,11 @@
 
             .nav-right {
                 /* display: none; */
-            }
+            
 
-            .icon-btn {
+            /* .icon-btn {
                 display: none;
-            }
+            } */
         }
 
         @media (max-width: 768px) {
@@ -1167,7 +1357,7 @@
                 grid-template-columns: 1fr;
             }
 
-            .nav-item dropdown {
+            /* .nav-item dropdown {
                 display: none;
             }
 
@@ -1180,12 +1370,12 @@
             }
 
             .nav-right {
-                /* display: none; */
+                
             }
 
             .icon-btn {
                 display: none;
-            }
+            }  */
         }
 
         @media (max-width: 480px) {
@@ -1234,7 +1424,7 @@
             .help-btn {
                 bottom: 80px;
             }
-
+/* 
             .nav-item dropdown {
                 display: none;
             }
@@ -1248,10 +1438,118 @@
             }
 
             .nav-right {
-                /* display: none; */
+                
             }
 
             .icon-btn {
+                display: none;
+            } */
+        }
+         @media (max-width: 1024px) {
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 56px;
+                left: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: calc(100vh - 56px);
+                background-color: #000000;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 20px 0;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+                z-index: 999;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                padding: 16px 24px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+
+            .nav-item::after {
+                margin-left: auto;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                box-shadow: none;
+                margin-top: 0;
+                padding: 0;
+                background-color: #0a0a0a;
+            }
+
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+
+            .dropdown-item {
+                padding: 12px 40px;
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 56px);
+                background-color: rgba(0, 0, 0, 0.7);
+                z-index: 998;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .nav-right {
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+
+            .icon-btn {
+                padding: 6px;
+                font-size: 16px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-login {
+                display: none;
+            }
+
+            .icon-btn:last-child {
                 display: none;
             }
         }
@@ -1259,12 +1557,95 @@
 </head>
 
 <body>
-    <nav class="navbar">
+     <nav class="navbar">
+        <div class="nav-left">
+            <span class="material-symbols-outlined menu-icon" onclick="toggleMenu()">menu</span>
+            <div class="logo">
+                BYB<span>IT</span> EU
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item dropdown" onclick="toggleDropdown(event, this)">
+                    Buy Crypto
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Express Buy</div>
+                        <div class="dropdown-item">P2P Trading</div>
+                        <div class="dropdown-item">Third-Party Payment</div>
+                        <div class="dropdown-item">Fiat Deposit</div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">Markets</li>
+                <li class="nav-item dropdown" onclick="toggleDropdown(event, this)">
+                    Trade
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">Spot</div>
+                        <div class="dropdown-item">Derivatives</div>
+                        <div class="dropdown-item">Options</div>
+                        <div class="dropdown-item">Perpetuals</div>
+                    </div>
+                </li>
+                <li class="nav-item">Tools</li>
+                <li class="nav-item">Finance</li>
+                <li class="nav-item no-arrow">Card</li>
+                <li class="nav-item">Learn</li>
+                <li class="nav-item no-arrow">Rewards Hub</li>
+                <li class="nav-item dropdown" onclick="toggleDropdown(event, this)">
+                    More
+                    <div class="dropdown-content">
+                        <div class="dropdown-item"><a href="./Bybit Press Room.html">Bybit Press Room</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Referral Program.html">Bybit Referral Program</a></div>
+                        <div class="dropdown-item"><a href="./Bybit EU - Announcements.html">Bybit EU - Announcements</a></div>
+                        <div class="dropdown-item"><a href="./Bybit Card -.html">Bybit Card</a></div>
+                    </div>
+                </li>
+            </ul>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search Coins">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-login">Log In</button>
+            <button class="btn btn-signup">Sign Up</button>
+            <button class="icon-btn">📤</button>
+            <button class="icon-btn">🌐</button>
+        </div>
+    </nav>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const overlay = document.getElementById('overlay');
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function toggleDropdown(event, element) {
+            if (window.innerWidth <= 1024) {
+                event.stopPropagation();
+                element.classList.toggle('active');
+            }
+        }
+
+        // Close menu when clicking on a nav item without dropdown
+        document.querySelectorAll('.nav-item:not(.dropdown)').forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    toggleMenu();
+                }
+            });
+        });
+    </script>
+    <!-- <nav class="navbar">
+
         <div class="nav-left">
             <div class="logo">
                 BYB<span>IT</span> EU
             </div>
             <ul class="nav-menu">
+                <span class="material-symbols-outlined">
+                    menu
+                </span>
                 <li class="nav-item dropdown">
                     Buy Crypto
                     <div class="dropdown-content">
@@ -1312,7 +1693,7 @@
             <button class="icon-btn">📤</button>
             <button class="icon-btn">🌐</button>
         </div>
-    </nav>
+    </nav> -->
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
@@ -1387,6 +1768,9 @@
                         <div>24H Change</div>
                         <div>Charts</div>
                         <div>Trade</div>
+                        <div><span class="material-symbols-outlined">
+                                menu
+                            </span></div>
                     </div>
 
                     <div class="coin-item">
